@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Terms for using the ITE 152.1 Bank System academic banking sandbox.">
+  <title>Terms of Service | ITE 152.1 Bank System</title>
+  <style>
+    body { margin: 0; background: #f5f5f4; color: #19191a; font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(68ch, calc(100% - 2rem)); margin: 2rem auto 4rem; overflow-wrap: anywhere; }
+    header { border-bottom: 1px solid #888; padding-bottom: 1rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: 0.3rem 0; font-size: clamp(2rem, 7vw, 3rem); }
+    h2 { margin: 2rem 0 0.5rem; font-size: 1.4rem; }
+    p { margin: 0 0 1rem; }
+    li + li { margin-top: 0.65rem; }
+    a { color: #19191a; text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 2px solid #19191a; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>ITE 152.1 Bank System</p>
+      <h1>Terms of Service</h1>
+    </header>
+
+    <h2>Academic demonstration</h2>
+    <p>ITE 152.1 Bank System is an academic sandbox for learning how account management, identity verification, payments, and ledger bookkeeping work. It is not a licensed bank, and demo balances are not bank deposits. Use test data and sandbox payment methods only. Do not rely on the project to hold, move, or withdraw real funds.</p>
+
+    <h2>Registration and account security</h2>
+    <p>Register with information you are authorized to use. Keep your password and device secure, sign out of shared devices, and report suspected unauthorized access. Biometric unlock is optional and uses the device’s authentication feature. Only enable it on a device you control, and disable it if others can unlock your device.</p>
+    <ul>
+      <li><strong>ACTIVE:</strong> The account can participate in supported transactions if all eligibility, verification, balance, and currency checks pass.</li>
+      <li><strong>FROZEN:</strong> Transactions are blocked while the account is frozen. An eligible owner can unfreeze it in the app.</li>
+      <li><strong>CLOSED:</strong> An account must have a zero balance before it can be closed. A closed account cannot transact or be reopened. Closing it does not erase its transaction history.</li>
+    </ul>
+
+    <h2>Identity verification</h2>
+    <p>You must complete Know Your Customer (KYC) verification through Didit and have a verified status before initiating top-ups, transfers, or withdrawals. A pending or rejected verification does not satisfy that requirement. Use the hosted verification flow only as instructed for the demonstration.</p>
+
+    <h2>Payments, ledger records, and refunds</h2>
+    <p>The app currently uses Xendit’s hosted invoice checkout for PHP top-ups. PayMongo was the former provider and may appear in historical records. A pending invoice is not credited until a matching payment is confirmed and posted. Keep the transaction or deposit reference if you need help with a payment.</p>
+    <p>Completed deposits, transfers, withdrawals, and refunds are recorded with paired debit and credit entries in the project’s double-entry ledger. Eligible refunds are recorded as reversing ledger entries, cannot exceed the amount still eligible for refund, and are subject to account and balance checks. A ledger refund does not automatically return money to an external card or wallet; contact the project team if you believe an external payment needs review.</p>
+
+    <h2>Acceptable use</h2>
+    <p>Use the project only for authorized coursework, demonstrations, and testing. Do not impersonate others, enter another person’s data without permission, bypass verification or access controls, misuse provider checkout, or interfere with other users or the service.</p>
+
+    <h2>Limitation of liability</h2>
+    <p>The project is provided as available for educational use, without a guarantee of uninterrupted access, availability of third-party services, or preservation of demo balances. To the extent permitted by applicable law, the project is not responsible for losses arising from relying on the sandbox for real financial activity. Nothing in these terms limits rights or obligations that cannot lawfully be limited.</p>
+
+    <h2>Contact and privacy</h2>
+    <p>For questions, account concerns, or disputed demo transactions: $project_contact</p>
+    <p>Include a transaction reference if relevant, but never send passwords, card numbers, or identity document images. See the <a href="/privacy-policy">Privacy Policy</a> for how the project handles personal data.</p>
+  </main>
+</body>
+</html>

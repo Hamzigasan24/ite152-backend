@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How the ITE 152.1 Bank System academic project handles identity verification, payments, and account information.">
+  <title>Privacy Policy | ITE 152.1 Bank System</title>
+  <style>
+    body { margin: 0; background: #f5f5f4; color: #19191a; font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(68ch, calc(100% - 2rem)); margin: 2rem auto 4rem; overflow-wrap: anywhere; }
+    header { border-bottom: 1px solid #888; padding-bottom: 1rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: 0.3rem 0; font-size: clamp(2rem, 7vw, 3rem); }
+    h2 { margin: 2rem 0 0.5rem; font-size: 1.4rem; }
+    p { margin: 0 0 1rem; }
+    li + li { margin-top: 0.65rem; }
+    a { color: #19191a; text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 2px solid #19191a; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>ITE 152.1 Bank System</p>
+      <h1>Privacy Policy</h1>
+      <p>This is an academic banking demonstration. It is not a licensed bank. Use test data and sandbox payment methods for demonstrations.</p>
+    </header>
+
+    <section aria-labelledby="account">
+      <h2 id="account">Account and security information</h2>
+      <p>We use your name, email address, and internal user identifier to create and manage your account. The server stores a password hash, not your plain-text password. Sign-in events, request identifiers, and security or transaction audit details, which can include IP addresses, help diagnose problems and investigate activity.</p>
+    </section>
+
+    <section aria-labelledby="identity">
+      <h2 id="identity">Identity verification with Didit</h2>
+      <p>When you start Know Your Customer (KYC) verification, the backend sends Didit an internal user reference and requests a verification session. You complete the workflow on Didit’s hosted page. Depending on that workflow, Didit can process information you enter, identity document images, and face or liveness captures.</p>
+      <p>The app uses a session reference to check the decision, and the backend updates your verification status (<code>kyc_status</code>) from Didit decisions or verified webhook status updates. We store status and limited audit information; webhook records are designed to keep a payload hash and a redacted summary rather than the raw payload. The banking app does not store your original ID images or face captures. Didit handles its own copies under its privacy terms.</p>
+    </section>
+
+    <section aria-labelledby="payments">
+      <h2 id="payments">Payments and transactions</h2>
+      <p>For a top-up, the backend creates a Xendit invoice and sends Xendit information needed for checkout, including the amount, currency, payer email, transaction reference, and internal user and account references. PayMongo was the previous checkout provider and may appear in older records. Payment details such as card or e-wallet credentials are entered on the provider’s hosted checkout page and are not stored by this app.</p>
+      <p>The backend matches confirmed payments to local deposit records using a deposit reference (such as <code>DEP-...</code>) and the provider invoice ID. Deposits, transfers, withdrawals, and refunds are recorded as paired debit and credit entries in the double-entry ledger. Records can include account and counterparty identifiers, amounts, currency, timestamps, statuses, descriptions, and provider or transaction references. These records support balance updates, receipts, statements, and transaction reviews.</p>
+    </section>
+
+    <section aria-labelledby="retention">
+      <h2 id="retention">Data retention and storage</h2>
+      <ul>
+        <li><strong>Account, ledger, and audit records:</strong> There is no automatic expiry. Records remain in the project database until an administrator deletes them or the academic deployment’s data is removed. Closing an account does not erase its transaction history.</li>
+        <li><strong>Webhook records:</strong> Redacted Didit and payment webhook records are eligible for deletion after $webhook_retention_days days under the current setting. Records are deleted when the configured cleanup command runs; this is separate from account and transaction audit records. Providers set their own retention periods.</li>
+        <li><strong>Exported statements:</strong> The server generates exports on request and does not keep a separate export file. On Android and iOS, the app attempts to remove its temporary sharing file when the share operation returns. Copies you save or send, and copies retained by the receiving app, remain until you or the receiving app deletes them.</li>
+        <li><strong>Device storage and biometric unlock:</strong> The app stores session tokens in secure device storage until they are replaced or the session is cleared, such as on sign-out. Biometric opt-in stores a local user identifier, which can remain after sign-out and has no time-based expiry. Turn biometric unlock off in Settings to remove it. Your device’s operating system performs fingerprint or face authentication; the app receives the result, not your biometric template. This is separate from Didit identity verification.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact and data requests</h2>
+      <p>For privacy questions or to request access, correction, or deletion of your project data:</p>
+      <p>$privacy_contact</p>
+      <p>Do not send passwords, card numbers, or identity document images by email.</p>
+    </section>
+  </main>
+</body>
+</html>
